@@ -6,9 +6,20 @@ SRC_DIR := src
 INC_DIR := include
 OBJ_DIR := obj
 
-SRCS := $(shell find $(SRC_DIR) -type f -name "*.cpp" 2>/dev/null)
-OBJS := $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
-DEPS := $(OBJS:.o=.d)
+UNAME_S := $(shell uname -s)
+ifeq ($(UNAME_S),Linux)
+	PLATFORM := linux
+else ifeq ($(UNAME_S),Darwin)
+	PLATFORM := darwin
+else
+	PLATFORM := posix
+endif
+
+COMMON_SRCS   := $(shell find $(SRC_DIR) -path "$(SRC_DIR)/platform" -prune -o -type f -name "*.cpp" -print 2>/dev/null)
+PLATFORM_SRCS := $(shell find $(SRC_DIR)/platform/$(PLATFORM) -type f -name "*.cpp" 2>/dev/null)
+SRCS          := $(COMMON_SRCS) $(PLATFORM_SRCS)
+OBJS          := $(SRCS:$(SRC_DIR)/%.cpp=$(OBJ_DIR)/%.o)
+DEPS          := $(OBJS:.o=.d)
 
 all: $(NAME)
 

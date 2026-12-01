@@ -4,7 +4,7 @@
 namespace http {
 
 std::map<std::string, std::string> MimeTypes::types;
-bool                               MimeTypes::initialized = false;
+bool							   MimeTypes::initialized = false;
 
 void MimeTypes::initMap() {
 	if (initialized) return;

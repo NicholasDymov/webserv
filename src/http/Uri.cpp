@@ -4,33 +4,29 @@
 
 namespace http {
 
-Uri::Uri()
-	: raw("/"),
-	  path("/"),
-	  query(""),
-	  fragment("") {}
+Uri::Uri() : raw("/"), path("/"), query(""), fragment("") {}
 
-Uri::Uri(const std::string &rawUri)
-	: raw(rawUri),
-	  path("/"),
-	  query(""),
-	  fragment("") {
+Uri::Uri(const std::string &rawUri) :
+		raw(rawUri),
+		path("/"),
+		query(""),
+		fragment("") {
 	parse();
 }
 
-Uri::Uri(const Uri &other)
-	: raw(other.raw),
-	  path(other.path),
-	  query(other.query),
-	  fragment(other.fragment) {}
+Uri::Uri(const Uri &other) :
+		raw(other.raw),
+		path(other.path),
+		query(other.query),
+		fragment(other.fragment) {}
 
 Uri::~Uri() {}
 
 Uri &Uri::operator=(const Uri &other) {
 	if (this != &other) {
-		raw      = other.raw;
-		path     = other.path;
-		query    = other.query;
+		raw		 = other.raw;
+		path	 = other.path;
+		query	 = other.query;
 		fragment = other.fragment;
 	}
 	return *this;
@@ -64,14 +60,14 @@ void Uri::parse() {
 	size_t hashPos = uri.find('#');
 	if (hashPos != std::string::npos) {
 		fragment = uri.substr(hashPos + 1);
-		uri      = uri.substr(0, hashPos);
+		uri		 = uri.substr(0, hashPos);
 	}
 
 	// Extract query string (?...)
 	size_t questionPos = uri.find('?');
 	if (questionPos != std::string::npos) {
 		query = uri.substr(questionPos + 1);
-		uri   = uri.substr(0, questionPos);
+		uri	  = uri.substr(0, questionPos);
 	}
 
 	// Decode and sanitize path
@@ -110,8 +106,8 @@ std::string Uri::sanitize(const std::string &path) {
 	}
 
 	std::vector<std::string> segments;
-	std::istringstream       ss(path);
-	std::string              part;
+	std::istringstream		 ss(path);
+	std::string				 part;
 
 	while (std::getline(ss, part, '/')) {
 		if (part.empty() || part == ".") {
