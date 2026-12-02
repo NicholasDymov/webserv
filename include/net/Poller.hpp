@@ -16,6 +16,10 @@ enum EventType {
 struct Event {
 	int			 fd;
 	unsigned int events;
+
+	explicit Event(int fd = -1, unsigned int events = EV_NONE) :
+			fd(fd),
+			events(events) {}
 };
 
 class Poller {

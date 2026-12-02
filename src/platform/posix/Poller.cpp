@@ -90,9 +90,42 @@ bool Poller::remove(int fd) {
 	std::map<int, std::size_t>::iterator it = impl->fdToIndex.find(fd);
 	if (it == impl->fdToIndex.end()) return false;
 
+	if (it->second != impl->fds.size() - 1) {
+		struct pollfd last = impl->fds.back();
+
+		impl->fds[it->second]	 = last;
+		impl->fdToIndex[last.fd] = it->second;
+	}
+
+	impl->fds.pop_back();
+	impl->fdToIndex.erase(it);
+
 	return true;
 }
 
-int Poller::wait(std::vector<Event> &outEvents, int timeoutMs) {}
+int Poller::wait(std::vector<Event> &outEvents, int timeoutMs) {
+	outEvents.clear();
+
+	int eventCnt = poll(impl->fds.empty() ? NULL : &impl->fds.front(),
+						impl->fds.size(), timeoutMs);
+
+	if (eventCnt < 0) return (errno == EINTR ? 0 : -1);
+	else if (eventCnt == 0) return 0;
+
+	try {
+		outEvents.reserve(eventCnt);
+	} catch (...) {
+		return -1;
+	}
+	for (std::vector<struct pollfd>::iterator it = impl->fds.begin();
+		 it != impl->fds.end() && eventCnt > 0; ++it) {
+		if (it->revents) {
+			outEvents.push_back(Event(it->fd, fromPollEvents(it->revents)));
+			eventCnt--;
+		}
+	}
+
+	return static_cast<int>(outEvents.size());
+}
 
 } // namespace net
