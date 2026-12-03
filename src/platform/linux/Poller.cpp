@@ -115,9 +115,12 @@ bool Poller::remove(int fd) {
 int Poller::wait(std::vector<Event> &outEvents, int timeoutMs) {
 	outEvents.clear();
 
-	int eventCnt =
-			epoll_wait(impl->epollfd, &impl->epollEvents[0],
-					   static_cast<int>(impl->epollEvents.size()), timeoutMs);
+	int eventCnt = epoll_wait(
+			impl->epollfd,
+			&impl->epollEvents[0],
+			static_cast<int>(impl->epollEvents.size()),
+			timeoutMs
+	);
 
 	if (eventCnt < 0) return (errno == EINTR ? 0 : -1);
 	if (eventCnt == 0) return 0;
@@ -134,10 +137,11 @@ int Poller::wait(std::vector<Event> &outEvents, int timeoutMs) {
 	}
 
 	if (static_cast<std::size_t>(eventCnt) == impl->epollEvents.size() &&
-		impl->epollEvents.size() < MAX_EVENTS) {
+			impl->epollEvents.size() < MAX_EVENTS) {
 		try {
 			impl->epollEvents.resize(
-					std::min(impl->epollEvents.size() * 2, MAX_EVENTS));
+					std::min(impl->epollEvents.size() * 2, MAX_EVENTS)
+			);
 		} catch (...) {
 		}
 	}

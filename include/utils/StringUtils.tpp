@@ -51,8 +51,9 @@ bool tryFromString(const std::string &str, Target &result) {
 template <typename Target> Target fromString(const std::string &str) {
 	Target result;
 	if (!tryFromString(str, result)) {
-		throw std::runtime_error("fromString failed: invalid conversion for '" +
-								 str + "'");
+		throw std::runtime_error(
+				"fromString failed: invalid conversion for '" + str + "'"
+		);
 	}
 	return result;
 }

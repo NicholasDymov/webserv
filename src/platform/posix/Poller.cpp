@@ -106,8 +106,11 @@ bool Poller::remove(int fd) {
 int Poller::wait(std::vector<Event> &outEvents, int timeoutMs) {
 	outEvents.clear();
 
-	int eventCnt = poll(impl->fds.empty() ? NULL : &impl->fds.front(),
-						impl->fds.size(), timeoutMs);
+	int eventCnt = poll(
+			impl->fds.empty() ? NULL : &impl->fds.front(),
+			impl->fds.size(),
+			timeoutMs
+	);
 
 	if (eventCnt < 0) return (errno == EINTR ? 0 : -1);
 	else if (eventCnt == 0) return 0;
@@ -118,7 +121,8 @@ int Poller::wait(std::vector<Event> &outEvents, int timeoutMs) {
 		return -1;
 	}
 	for (std::vector<struct pollfd>::iterator it = impl->fds.begin();
-		 it != impl->fds.end() && eventCnt > 0; ++it) {
+			it != impl->fds.end() && eventCnt > 0;
+			++it) {
 		if (it->revents) {
 			outEvents.push_back(Event(it->fd, fromPollEvents(it->revents)));
 			eventCnt--;

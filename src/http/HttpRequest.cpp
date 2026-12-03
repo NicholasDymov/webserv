@@ -24,13 +24,13 @@ Request::~Request() {}
 
 Request &Request::operator=(const Request &other) {
 	if (this != &other) {
-		method      = other.method;
-		path        = other.path;
+		method		= other.method;
+		path		= other.path;
 		queryString = other.queryString;
-		version     = other.version;
-		headers     = other.headers;
-		body        = other.body;
-		complete    = other.complete;
+		version		= other.version;
+		headers		= other.headers;
+		body		= other.body;
+		complete	= other.complete;
 	}
 	return *this;
 }
@@ -64,8 +64,9 @@ bool Request::hasHeader(const std::string &name) const {
 }
 
 std::string Request::getHeader(const std::string &name) const {
-	std::map<std::string, std::string>::const_iterator it =
-		headers.find(utils::toLower(name));
+	std::map<std::string, std::string>::const_iterator it = headers.find(
+			utils::toLower(name)
+	);
 	if (it != headers.end()) {
 		return it->second;
 	}

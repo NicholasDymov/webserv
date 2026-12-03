@@ -3,15 +3,9 @@
 
 namespace http {
 
-Response::Response() :
-		status(STATUS_OK),
-		version("HTTP/1.1"),
-		body("") {}
+Response::Response() : status(STATUS_OK), version("HTTP/1.1"), body("") {}
 
-Response::Response(Status status) :
-		status(status),
-		version("HTTP/1.1"),
-		body("") {}
+Response::Response(Status status) : status(status), version("HTTP/1.1"), body("") {}
 
 Response::Response(const Response &other) :
 		status(other.status),
@@ -59,8 +53,7 @@ void Response::setHeader(const std::string &name, const std::string &value) {
 	headers[name] = value;
 }
 
-void Response::setBody(const std::string &newBody,
-					   const std::string &contentType) {
+void Response::setBody(const std::string &newBody, const std::string &contentType) {
 	body = newBody;
 	std::ostringstream ss;
 	ss << body.size();
@@ -77,9 +70,9 @@ std::string Response::serialize() const {
 	   << getStatusReason(status) << "\r\n";
 
 	// Headers
-	for (std::map<std::string, std::string>::const_iterator it =
-			 headers.begin();
-		 it != headers.end(); ++it) {
+	for (std::map<std::string, std::string>::const_iterator it = headers.begin();
+			it != headers.end();
+			++it) {
 		ss << it->first << ": " << it->second << "\r\n";
 	}
 	ss << "\r\n";
@@ -89,8 +82,7 @@ std::string Response::serialize() const {
 	return ss.str();
 }
 
-Response Response::makeError(Status				errorStatus,
-							 const std::string &customBody) {
+Response Response::makeError(Status errorStatus, const std::string &customBody) {
 	Response res(errorStatus);
 	if (!customBody.empty()) {
 		res.setBody(customBody, "text/html");
@@ -112,8 +104,8 @@ Response Response::makeError(Status				errorStatus,
 	return res;
 }
 
-Response Response::makeRedirect(Status			   redirectStatus,
-								const std::string &location) {
+Response
+Response::makeRedirect(Status redirectStatus, const std::string &location) {
 	Response res(redirectStatus);
 	res.setHeader("Location", location);
 	res.setBody("", "text/html");

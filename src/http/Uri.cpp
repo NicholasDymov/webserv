@@ -133,7 +133,7 @@ std::string Uri::sanitize(const std::string &path) {
 
 	// Preserve trailing slash if original path ended with one
 	if (path.size() > 1 && path[path.size() - 1] == '/' &&
-		sanitized[sanitized.size() - 1] != '/') {
+			sanitized[sanitized.size() - 1] != '/') {
 		sanitized += "/";
 	}
 

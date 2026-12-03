@@ -38,16 +38,16 @@ std::string toUpper(std::string str) {
 std::string trim(const std::string &str) {
 	size_t start = 0;
 	while (start < str.size() &&
-		   std::isspace(static_cast<unsigned char>(str[start]))) {
+			std::isspace(static_cast<unsigned char>(str[start]))) {
 		++start;
 	}
 
-	size_t end = str.size() - 1;
-	while (end > start && std::isspace(static_cast<unsigned char>(str[end]))) {
+	size_t end = str.size();
+	while (end > start && std::isspace(static_cast<unsigned char>(str[end - 1]))) {
 		--end;
 	}
 
-	return str.substr(start, end - start + 1);
+	return str.substr(start, end - start);
 }
 
 std::vector<std::string> split(const std::string &str, char delimiter) {
@@ -105,7 +105,7 @@ bool tryFromString(const std::string &str, int &result) {
 	errno	  = 0;
 	long val  = std::strtol(str.c_str(), &end, 10);
 	if (*end != '\0' || errno == ERANGE || val < INT_MIN || val > INT_MAX ||
-		end == str.c_str()) {
+			end == str.c_str()) {
 		return false;
 	}
 	result = static_cast<int>(val);

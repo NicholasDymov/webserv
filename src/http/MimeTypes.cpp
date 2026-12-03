@@ -44,8 +44,10 @@ void MimeTypes::initMap() {
 std::string MimeTypes::getType(const std::string &path) {
 	initMap();
 
-	size_t dotPos = path.find_last_of('.');
-	if (dotPos == std::string::npos) {
+	size_t dotPos	= path.find_last_of('.');
+	size_t slashPos = path.find_last_of('/');
+	if (dotPos == std::string::npos ||
+			(slashPos != std::string::npos && dotPos < slashPos)) {
 		return "application/octet-stream";
 	}
 

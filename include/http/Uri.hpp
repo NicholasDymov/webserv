@@ -1,35 +1,35 @@
 #ifndef URI_HPP
-# define URI_HPP
+#define URI_HPP
 
-# include <string>
+#include <string>
 
 namespace http {
 
-    class Uri {
-    public:
-        Uri();
-        Uri(const std::string &rawUri);
-        Uri(const Uri &other);
-        ~Uri();
+class Uri {
+  public:
+	Uri();
+	Uri(const std::string &rawUri);
+	Uri(const Uri &other);
+	~Uri();
 
-        Uri &operator=(const Uri &other);
+	Uri &operator=(const Uri &other);
 
-        const std::string& getRaw() const;
-        const std::string& getPath() const;
-        const std::string& getQuery() const;
-        const std::string& getFragment() const;
+	const std::string &getRaw() const;
+	const std::string &getPath() const;
+	const std::string &getQuery() const;
+	const std::string &getFragment() const;
 
-        static std::string decode(const std::string &str);
-        static std::string sanitize(const std::string &path);
+	static std::string decode(const std::string &str);
+	static std::string sanitize(const std::string &path);
 
-    private:
-        std::string raw;
-        std::string path;
-        std::string query;
-        std::string fragment;
+  private:
+	std::string raw;
+	std::string path;
+	std::string query;
+	std::string fragment;
 
-        void parse();
-    };
+	void parse();
+};
 
 } // namespace http
 
