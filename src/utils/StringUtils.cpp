@@ -5,7 +5,6 @@
 #include <climits>
 #include <cstdio>
 #include <cstdlib>
-#include <new>
 
 namespace utils {
 
@@ -77,8 +76,6 @@ bool tryToString(int value, std::string &out) {
 		if (len < 0) return false;
 		out.assign(buf, static_cast<size_t>(len));
 		return true;
-	} catch (const std::bad_alloc &) {
-		return false;
 	} catch (...) {
 		return false;
 	}
@@ -91,8 +88,6 @@ bool tryToString(size_t value, std::string &out) {
 		if (len < 0) return false;
 		out.assign(buf, static_cast<size_t>(len));
 		return true;
-	} catch (const std::bad_alloc &) {
-		return false;
 	} catch (...) {
 		return false;
 	}
