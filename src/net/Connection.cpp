@@ -1,4 +1,5 @@
 #include "net/Connection.hpp"
+#include <ctime>
 #include <sys/socket.h>
 
 namespace net {
