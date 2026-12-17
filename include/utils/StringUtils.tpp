@@ -1,7 +1,6 @@
 #ifndef STRING_UTILS_TPP
 #define STRING_UTILS_TPP
 
-#include <new>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -17,8 +16,6 @@ template <typename T> bool tryToString(const T &value, std::string &out) {
 		std::string temp = ss.str();
 		out.swap(temp);
 		return true;
-	} catch (const std::bad_alloc &) {
-		return false;
 	} catch (...) {
 		return false;
 	}
@@ -41,8 +38,6 @@ bool tryFromString(const std::string &str, Target &result) {
 			return false;
 		}
 		return true;
-	} catch (const std::bad_alloc &) {
-		return false;
 	} catch (...) {
 		return false;
 	}
